@@ -1,0 +1,18 @@
+<div class="container">
+    <h1 class="text-center">Add Role</h1>
+    <div class="col-md-6 offset-md-3">
+        <form [formGroup]="AddForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input type="text" class="form-control" id="name" placeholder="Your name" formControlName="name">
+            </div>
+
+           <div class="d-flex justify-content-end">
+            <a [routerLink]="['/roles']" class="btn btn-sm btn-outline-warning me-2">Cancle</a>
+            <button type="submit" class="btn btn-sm btn-success" [disabled]="!AddForm.valid || isSubmitting">
+                Add
+            </button>
+           </div>
+        </form>
+    </div>
+</div>

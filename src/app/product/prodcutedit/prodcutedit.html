@@ -1,0 +1,71 @@
+<div class="container">
+    <div class="col-md-6 offset-md-3">
+        <h1 class="text-center">Edit product</h1>
+        <form [formGroup]="EditForm" (ngSubmit)="onSubmit()">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <select class="form-select" aria-label="Category Select" formControlName="catId">
+                            <option selected>Select Category</option>
+                            <option *ngFor="let cat of categories" [value]="cat.id">{{cat.name}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <select class="form-select" aria-label="Subcategory Select" formControlName="subcatId">
+                            <option selected>Select Subcategory</option>
+                            <option *ngFor="let cat of subcats" [value]="cat.id">{{cat.name}}</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <select class="form-select" aria-label="Childcategory Select" formControlName="childcatId">
+                            <option selected>Select Childcategory</option>
+                            <option *ngFor="let cat of childcats" [value]="cat.id">{{cat.name}}</option>
+
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <select class="form-select" aria-label="tagId Select" formControlName="tagId">
+                            <option selected>Select Tag</option>
+                            <option *ngFor="let tag of tags" [value]="tag.id">{{tag.name}}</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="name" formControlName="name">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="price" class="form-label">Price</label>
+                        <input type="number" class="form-control" id="price" formControlName="price">
+                    </div>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label for="formFile" class="form-label">Image</label>
+                <input class="form-control" type="file" id="formFile" (change)="onFileSelected($event)" accept="image/*"
+                    multiple>
+            </div>
+
+            <div class="d-flex justify-content-end">
+                <a [routerLink]="['/products']" class="btn btn-sm btn-outline-warning">Cancle</a>
+                <button type="submit" class="btn btn-sm btn-success ms-1"
+                    [disabled]="!EditForm.valid|| ! selectedFiles || isSubmitting">
+                    update
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

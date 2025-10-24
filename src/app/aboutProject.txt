@@ -1,0 +1,14 @@
+login register ပြီးရင် auth.interceptors.ts 
+app.config.tsကိုသွားထည့်တယ်
+home ကိုလုပ်တယ် change-service.ts    *home မှာရေးရမယ်နော် အများကြီး* 
+longin.tsမှာ tokenယူရမယ်
+model ထဲမှာ dbproductsကိုလည်းဖန်တီးရမယ်   
+nav ထဲမှာ productcount လုပ်ရမယ်
+route ယူရမှာလည်းမမေ့ဆီနဲ့
+login register sendorder ဆို dataobject api Service ထဲမှာ
+catpage ရေးမယ်ဆို  dbproductယူရမယ်
+
+
+
+backend 
+order orderitemတွေပြင်ရမယ်
